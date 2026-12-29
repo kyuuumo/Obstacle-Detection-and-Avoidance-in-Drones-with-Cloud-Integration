@@ -1,0 +1,3 @@
+weights,sha256,saved,ultralytics,base,epochs,logged,batch,imgsz,seed,classes,precision,recall,map50,map50_95
+best1.pt,fb8717674f5f413192fd2c8f1c8ad69d20dbe853073da904588a379e01085eda,2024-12-06T16:36:33.348534,8.3.44,yolo11s.pt,50,50,16,640,0,airplane balloon bird helicopter kite,0.76219,0.66369,0.73431,0.46931
+best-new.pt,cfc5e74a43bf1a0e23b633f86dedf2a2d08c060762750355f058872e6bc26566,2024-12-21T05:24:20.527349,8.3.52,yolo11s.pt,100,100,16,640,0,airplane balloon bird helicopter kite,0.79501,0.62762,0.73316,0.48815
