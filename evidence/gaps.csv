@@ -1,0 +1,5 @@
+motion,method,encounters,isolated_m,burst_m,paired_delta_m,lower95_m,upper95_m
+reversal,hold,250,0.073808,0.182868,0.10906,0.103338,0.114884
+reversal,velocity,250,0.050483,0.104169,0.053686,0.049354,0.058195
+straight,hold,250,0.074722,0.198769,0.124047,0.117849,0.130313
+straight,velocity,250,0.042008,0.07397,0.031962,0.029452,0.034494
