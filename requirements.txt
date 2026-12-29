@@ -1,0 +1,7 @@
+numpy==2.3.5
+opencv-python==5.1.0.95
+mss==10.2.0
+ultralytics==8.3.228
+torch==2.8.0
+torchvision==0.23.0
+PyYAML>=6,<7
