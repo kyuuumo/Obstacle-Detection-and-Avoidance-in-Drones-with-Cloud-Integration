@@ -8,7 +8,7 @@ This started as my MSc project on using YOLO for detecting aerial obstacles in r
 
 I annotated the images in [Roboflow](https://app.roboflow.com/kyumos-workspace/object-detection-drones). The five classes are airplane, balloon, bird, helicopter and kite.
 
-Dataset version 4 (6 December 2024) contains 4,493 images after preprocessing and training augmentation: 3,927 train, 377 validation and 189 test. The original project contains 1,875 images. The exported images were resized to 640 x 640. Version 4 is available for comparison with the saved models, but the exact training version/settings for each checkpoint still need to be recovered from the original training notebook.
+Dataset version 4 (6 December 2024) contains 4,493 images after preprocessing and training augmentation: 3,927 train, 377 validation and 189 test. The original project contains 1,875 images. The exported images were resized to 640 x 640. Both YOLO11s checkpoints reference version 4 in their embedded training metadata. The recovered YOLOv8m notebook used version 5 instead; see [training notes](research/training-notes.md) for the original settings and historical results.
 
 ## Running detection
 
