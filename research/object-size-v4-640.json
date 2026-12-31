@@ -1,0 +1,1692 @@
+{
+  "dataset_version": 4,
+  "split": "val",
+  "images": 377,
+  "gt": 620,
+  "image_size": 640,
+  "archive_sha256": "216a1f079288d49d9cb02c2cd30fba28e58285dba78b0878e2ce9d03897efd6b",
+  "source_yaml_sha256": "3f73c79d4986d74f5b902cb217785033f38637ed2a61dd5a2614f2e1c7285fcf",
+  "size_definition": {
+    "small": "area < 1024 px^2",
+    "medium": "1024 <= area < 9216 px^2",
+    "large": "area >= 9216 px^2"
+  },
+  "bootstrap": {
+    "unit": "image",
+    "resamples": 5000,
+    "seed": 42,
+    "ci": "percentile 2.5/97.5; descriptive on validation"
+  },
+  "gt_by_class": {
+    "airplane": {
+      "small": 1,
+      "medium": 23,
+      "large": 140
+    },
+    "balloon": {
+      "small": 22,
+      "medium": 34,
+      "large": 41
+    },
+    "bird": {
+      "small": 0,
+      "medium": 46,
+      "large": 87
+    },
+    "helicopter": {
+      "small": 0,
+      "medium": 9,
+      "large": 87
+    },
+    "kite": {
+      "small": 12,
+      "medium": 59,
+      "large": 59
+    }
+  },
+  "models": [
+    {
+      "checkpoint": "best1.pt",
+      "sha256": "fb8717674f5f413192fd2c8f1c8ad69d20dbe853073da904588a379e01085eda",
+      "best_f1_threshold": 0.34,
+      "max_recall_under_fp_budget": {
+        "0.25": 0.47,
+        "0.5": 0.26,
+        "1.0": 0.11
+      },
+      "thresholds": {
+        "0.001": {
+          "overall": {
+            "threshold": 0.001,
+            "tp": 562,
+            "fp": 8183,
+            "fn": 58,
+            "precision": 0.06426529445397369,
+            "recall": 0.9064516129032258,
+            "f1": 0.1200213561131874,
+            "fp_per_image": 21.70557029177719,
+            "background_fp": 602,
+            "background_images_with_fp": 19,
+            "images_with_fp": 361
+          },
+          "by_size": [
+            {
+              "size": "small",
+              "gt": 35,
+              "tp": 24,
+              "fn": 11,
+              "images_with_gt": 10,
+              "recall": 0.6857142857142857,
+              "recall_ci95": [
+                0.4704901960784314,
+                0.8571428571428571
+              ]
+            },
+            {
+              "size": "medium",
+              "gt": 171,
+              "tp": 153,
+              "fn": 18,
+              "images_with_gt": 74,
+              "recall": 0.8947368421052632,
+              "recall_ci95": [
+                0.819860809698421,
+                0.9560986307231493
+              ]
+            },
+            {
+              "size": "large",
+              "gt": 414,
+              "tp": 385,
+              "fn": 29,
+              "images_with_gt": 315,
+              "recall": 0.9299516908212561,
+              "recall_ci95": [
+                0.8931623931623932,
+                0.9604239551776931
+              ]
+            }
+          ],
+          "by_class_size": {
+            "airplane": {
+              "small": {
+                "gt": 1,
+                "fn": 1
+              },
+              "medium": {
+                "gt": 23,
+                "fn": 3
+              },
+              "large": {
+                "gt": 140,
+                "fn": 18
+              }
+            },
+            "balloon": {
+              "small": {
+                "gt": 22,
+                "fn": 7
+              },
+              "medium": {
+                "gt": 34,
+                "fn": 1
+              },
+              "large": {
+                "gt": 41,
+                "fn": 0
+              }
+            },
+            "bird": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 46,
+                "fn": 10
+              },
+              "large": {
+                "gt": 87,
+                "fn": 3
+              }
+            },
+            "helicopter": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 9,
+                "fn": 1
+              },
+              "large": {
+                "gt": 87,
+                "fn": 7
+              }
+            },
+            "kite": {
+              "small": {
+                "gt": 12,
+                "fn": 3
+              },
+              "medium": {
+                "gt": 59,
+                "fn": 3
+              },
+              "large": {
+                "gt": 59,
+                "fn": 1
+              }
+            }
+          },
+          "diagnoses_by_size": {
+            "small": {
+              "below_threshold": 0,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 3,
+              "poor_localization_candidate": 5,
+              "no_matching_candidate_at_floor": 3
+            },
+            "medium": {
+              "below_threshold": 0,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 8,
+              "poor_localization_candidate": 4,
+              "no_matching_candidate_at_floor": 6
+            },
+            "large": {
+              "below_threshold": 0,
+              "one_to_one_conflict": 1,
+              "wrong_class_candidate": 11,
+              "poor_localization_candidate": 13,
+              "no_matching_candidate_at_floor": 4
+            }
+          }
+        },
+        "0.11": {
+          "overall": {
+            "tp": 478,
+            "fp": 365,
+            "fn": 142,
+            "precision": 0.5670225385527876,
+            "recall": 0.7709677419354839,
+            "f1": 0.6534518113465482,
+            "fp_per_image": 0.9681697612732095,
+            "background_fp": 43,
+            "background_images_with_fp": 18,
+            "images_with_fp": 186
+          },
+          "by_size": [
+            {
+              "size": "small",
+              "gt": 35,
+              "tp": 16,
+              "fn": 19,
+              "images_with_gt": 10,
+              "recall": 0.45714285714285713,
+              "recall_ci95": [
+                0.16666666666666666,
+                0.5434782608695652
+              ]
+            },
+            {
+              "size": "medium",
+              "gt": 171,
+              "tp": 121,
+              "fn": 50,
+              "images_with_gt": 74,
+              "recall": 0.7076023391812866,
+              "recall_ci95": [
+                0.6099214927750597,
+                0.7963903743315506
+              ]
+            },
+            {
+              "size": "large",
+              "gt": 414,
+              "tp": 341,
+              "fn": 73,
+              "images_with_gt": 315,
+              "recall": 0.8236714975845411,
+              "recall_ci95": [
+                0.7707854128845494,
+                0.872040035878353
+              ]
+            }
+          ],
+          "by_class_size": {
+            "airplane": {
+              "small": {
+                "gt": 1,
+                "fn": 1
+              },
+              "medium": {
+                "gt": 23,
+                "fn": 9
+              },
+              "large": {
+                "gt": 140,
+                "fn": 34
+              }
+            },
+            "balloon": {
+              "small": {
+                "gt": 22,
+                "fn": 10
+              },
+              "medium": {
+                "gt": 34,
+                "fn": 5
+              },
+              "large": {
+                "gt": 41,
+                "fn": 2
+              }
+            },
+            "bird": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 46,
+                "fn": 18
+              },
+              "large": {
+                "gt": 87,
+                "fn": 13
+              }
+            },
+            "helicopter": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 9,
+                "fn": 1
+              },
+              "large": {
+                "gt": 87,
+                "fn": 15
+              }
+            },
+            "kite": {
+              "small": {
+                "gt": 12,
+                "fn": 8
+              },
+              "medium": {
+                "gt": 59,
+                "fn": 17
+              },
+              "large": {
+                "gt": 59,
+                "fn": 9
+              }
+            }
+          },
+          "diagnoses_by_size": {
+            "small": {
+              "below_threshold": 8,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 3,
+              "poor_localization_candidate": 5,
+              "no_matching_candidate_at_floor": 3
+            },
+            "medium": {
+              "below_threshold": 32,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 8,
+              "poor_localization_candidate": 4,
+              "no_matching_candidate_at_floor": 6
+            },
+            "large": {
+              "below_threshold": 44,
+              "one_to_one_conflict": 1,
+              "wrong_class_candidate": 11,
+              "poor_localization_candidate": 13,
+              "no_matching_candidate_at_floor": 4
+            }
+          }
+        },
+        "0.26": {
+          "overall": {
+            "tp": 429,
+            "fp": 185,
+            "fn": 191,
+            "precision": 0.6986970684039088,
+            "recall": 0.6919354838709677,
+            "f1": 0.6952998379254457,
+            "fp_per_image": 0.4907161803713528,
+            "background_fp": 32,
+            "background_images_with_fp": 17,
+            "images_with_fp": 134
+          },
+          "by_size": [
+            {
+              "size": "small",
+              "gt": 35,
+              "tp": 12,
+              "fn": 23,
+              "images_with_gt": 10,
+              "recall": 0.34285714285714286,
+              "recall_ci95": [
+                0.16666666666666666,
+                0.407426303854875
+              ]
+            },
+            {
+              "size": "medium",
+              "gt": 171,
+              "tp": 106,
+              "fn": 65,
+              "images_with_gt": 74,
+              "recall": 0.6198830409356725,
+              "recall_ci95": [
+                0.5025107243534747,
+                0.7329208806217684
+              ]
+            },
+            {
+              "size": "large",
+              "gt": 414,
+              "tp": 311,
+              "fn": 103,
+              "images_with_gt": 315,
+              "recall": 0.751207729468599,
+              "recall_ci95": [
+                0.6907894736842105,
+                0.8067054628265968
+              ]
+            }
+          ],
+          "by_class_size": {
+            "airplane": {
+              "small": {
+                "gt": 1,
+                "fn": 1
+              },
+              "medium": {
+                "gt": 23,
+                "fn": 13
+              },
+              "large": {
+                "gt": 140,
+                "fn": 38
+              }
+            },
+            "balloon": {
+              "small": {
+                "gt": 22,
+                "fn": 13
+              },
+              "medium": {
+                "gt": 34,
+                "fn": 5
+              },
+              "large": {
+                "gt": 41,
+                "fn": 6
+              }
+            },
+            "bird": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 46,
+                "fn": 23
+              },
+              "large": {
+                "gt": 87,
+                "fn": 24
+              }
+            },
+            "helicopter": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 9,
+                "fn": 1
+              },
+              "large": {
+                "gt": 87,
+                "fn": 19
+              }
+            },
+            "kite": {
+              "small": {
+                "gt": 12,
+                "fn": 9
+              },
+              "medium": {
+                "gt": 59,
+                "fn": 23
+              },
+              "large": {
+                "gt": 59,
+                "fn": 16
+              }
+            }
+          },
+          "diagnoses_by_size": {
+            "small": {
+              "below_threshold": 12,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 3,
+              "poor_localization_candidate": 5,
+              "no_matching_candidate_at_floor": 3
+            },
+            "medium": {
+              "below_threshold": 47,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 8,
+              "poor_localization_candidate": 4,
+              "no_matching_candidate_at_floor": 6
+            },
+            "large": {
+              "below_threshold": 74,
+              "one_to_one_conflict": 1,
+              "wrong_class_candidate": 11,
+              "poor_localization_candidate": 13,
+              "no_matching_candidate_at_floor": 4
+            }
+          }
+        },
+        "0.34": {
+          "overall": {
+            "tp": 417,
+            "fp": 141,
+            "fn": 203,
+            "precision": 0.7473118279569892,
+            "recall": 0.6725806451612903,
+            "f1": 0.7079796264855688,
+            "fp_per_image": 0.3740053050397878,
+            "background_fp": 28,
+            "background_images_with_fp": 15,
+            "images_with_fp": 105
+          },
+          "by_size": [
+            {
+              "size": "small",
+              "gt": 35,
+              "tp": 9,
+              "fn": 26,
+              "images_with_gt": 10,
+              "recall": 0.2571428571428571,
+              "recall_ci95": [
+                0.125,
+                0.3333333333333333
+              ]
+            },
+            {
+              "size": "medium",
+              "gt": 171,
+              "tp": 105,
+              "fn": 66,
+              "images_with_gt": 74,
+              "recall": 0.6140350877192983,
+              "recall_ci95": [
+                0.49696583671105965,
+                0.7259432454036768
+              ]
+            },
+            {
+              "size": "large",
+              "gt": 414,
+              "tp": 303,
+              "fn": 111,
+              "images_with_gt": 315,
+              "recall": 0.7318840579710145,
+              "recall_ci95": [
+                0.6728496383548156,
+                0.7877240867634995
+              ]
+            }
+          ],
+          "by_class_size": {
+            "airplane": {
+              "small": {
+                "gt": 1,
+                "fn": 1
+              },
+              "medium": {
+                "gt": 23,
+                "fn": 13
+              },
+              "large": {
+                "gt": 140,
+                "fn": 40
+              }
+            },
+            "balloon": {
+              "small": {
+                "gt": 22,
+                "fn": 15
+              },
+              "medium": {
+                "gt": 34,
+                "fn": 5
+              },
+              "large": {
+                "gt": 41,
+                "fn": 7
+              }
+            },
+            "bird": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 46,
+                "fn": 24
+              },
+              "large": {
+                "gt": 87,
+                "fn": 25
+              }
+            },
+            "helicopter": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 9,
+                "fn": 1
+              },
+              "large": {
+                "gt": 87,
+                "fn": 19
+              }
+            },
+            "kite": {
+              "small": {
+                "gt": 12,
+                "fn": 10
+              },
+              "medium": {
+                "gt": 59,
+                "fn": 23
+              },
+              "large": {
+                "gt": 59,
+                "fn": 20
+              }
+            }
+          },
+          "diagnoses_by_size": {
+            "small": {
+              "below_threshold": 15,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 3,
+              "poor_localization_candidate": 5,
+              "no_matching_candidate_at_floor": 3
+            },
+            "medium": {
+              "below_threshold": 48,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 8,
+              "poor_localization_candidate": 4,
+              "no_matching_candidate_at_floor": 6
+            },
+            "large": {
+              "below_threshold": 82,
+              "one_to_one_conflict": 1,
+              "wrong_class_candidate": 11,
+              "poor_localization_candidate": 13,
+              "no_matching_candidate_at_floor": 4
+            }
+          }
+        },
+        "0.47": {
+          "overall": {
+            "tp": 373,
+            "fp": 93,
+            "fn": 247,
+            "precision": 0.8004291845493562,
+            "recall": 0.6016129032258064,
+            "f1": 0.6869244935543278,
+            "fp_per_image": 0.246684350132626,
+            "background_fp": 20,
+            "background_images_with_fp": 9,
+            "images_with_fp": 69
+          },
+          "by_size": [
+            {
+              "size": "small",
+              "gt": 35,
+              "tp": 8,
+              "fn": 27,
+              "images_with_gt": 10,
+              "recall": 0.22857142857142856,
+              "recall_ci95": [
+                0.04343297101449277,
+                0.3333333333333333
+              ]
+            },
+            {
+              "size": "medium",
+              "gt": 171,
+              "tp": 92,
+              "fn": 79,
+              "images_with_gt": 74,
+              "recall": 0.5380116959064327,
+              "recall_ci95": [
+                0.419886092353864,
+                0.6551796580701245
+              ]
+            },
+            {
+              "size": "large",
+              "gt": 414,
+              "tp": 273,
+              "fn": 141,
+              "images_with_gt": 315,
+              "recall": 0.6594202898550725,
+              "recall_ci95": [
+                0.5981524249422633,
+                0.7176165803108808
+              ]
+            }
+          ],
+          "by_class_size": {
+            "airplane": {
+              "small": {
+                "gt": 1,
+                "fn": 1
+              },
+              "medium": {
+                "gt": 23,
+                "fn": 14
+              },
+              "large": {
+                "gt": 140,
+                "fn": 49
+              }
+            },
+            "balloon": {
+              "small": {
+                "gt": 22,
+                "fn": 15
+              },
+              "medium": {
+                "gt": 34,
+                "fn": 7
+              },
+              "large": {
+                "gt": 41,
+                "fn": 8
+              }
+            },
+            "bird": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 46,
+                "fn": 25
+              },
+              "large": {
+                "gt": 87,
+                "fn": 34
+              }
+            },
+            "helicopter": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 9,
+                "fn": 1
+              },
+              "large": {
+                "gt": 87,
+                "fn": 26
+              }
+            },
+            "kite": {
+              "small": {
+                "gt": 12,
+                "fn": 11
+              },
+              "medium": {
+                "gt": 59,
+                "fn": 32
+              },
+              "large": {
+                "gt": 59,
+                "fn": 24
+              }
+            }
+          },
+          "diagnoses_by_size": {
+            "small": {
+              "below_threshold": 16,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 3,
+              "poor_localization_candidate": 5,
+              "no_matching_candidate_at_floor": 3
+            },
+            "medium": {
+              "below_threshold": 61,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 8,
+              "poor_localization_candidate": 4,
+              "no_matching_candidate_at_floor": 6
+            },
+            "large": {
+              "below_threshold": 112,
+              "one_to_one_conflict": 1,
+              "wrong_class_candidate": 11,
+              "poor_localization_candidate": 13,
+              "no_matching_candidate_at_floor": 4
+            }
+          }
+        },
+        "0.7": {
+          "overall": {
+            "tp": 267,
+            "fp": 33,
+            "fn": 353,
+            "precision": 0.89,
+            "recall": 0.4306451612903226,
+            "f1": 0.5804347826086956,
+            "fp_per_image": 0.08753315649867374,
+            "background_fp": 10,
+            "background_images_with_fp": 4,
+            "images_with_fp": 24
+          },
+          "by_size": [
+            {
+              "size": "small",
+              "gt": 35,
+              "tp": 1,
+              "fn": 34,
+              "images_with_gt": 10,
+              "recall": 0.02857142857142857,
+              "recall_ci95": [
+                0.0,
+                0.14285714285714285
+              ]
+            },
+            {
+              "size": "medium",
+              "gt": 171,
+              "tp": 50,
+              "fn": 121,
+              "images_with_gt": 74,
+              "recall": 0.29239766081871343,
+              "recall_ci95": [
+                0.1965264725699493,
+                0.4
+              ]
+            },
+            {
+              "size": "large",
+              "gt": 414,
+              "tp": 216,
+              "fn": 198,
+              "images_with_gt": 315,
+              "recall": 0.5217391304347826,
+              "recall_ci95": [
+                0.4627138157894737,
+                0.5804212860310421
+              ]
+            }
+          ],
+          "by_class_size": {
+            "airplane": {
+              "small": {
+                "gt": 1,
+                "fn": 1
+              },
+              "medium": {
+                "gt": 23,
+                "fn": 20
+              },
+              "large": {
+                "gt": 140,
+                "fn": 62
+              }
+            },
+            "balloon": {
+              "small": {
+                "gt": 22,
+                "fn": 21
+              },
+              "medium": {
+                "gt": 34,
+                "fn": 18
+              },
+              "large": {
+                "gt": 41,
+                "fn": 13
+              }
+            },
+            "bird": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 46,
+                "fn": 32
+              },
+              "large": {
+                "gt": 87,
+                "fn": 52
+              }
+            },
+            "helicopter": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 9,
+                "fn": 6
+              },
+              "large": {
+                "gt": 87,
+                "fn": 37
+              }
+            },
+            "kite": {
+              "small": {
+                "gt": 12,
+                "fn": 12
+              },
+              "medium": {
+                "gt": 59,
+                "fn": 45
+              },
+              "large": {
+                "gt": 59,
+                "fn": 34
+              }
+            }
+          },
+          "diagnoses_by_size": {
+            "small": {
+              "below_threshold": 23,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 3,
+              "poor_localization_candidate": 5,
+              "no_matching_candidate_at_floor": 3
+            },
+            "medium": {
+              "below_threshold": 103,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 8,
+              "poor_localization_candidate": 4,
+              "no_matching_candidate_at_floor": 6
+            },
+            "large": {
+              "below_threshold": 169,
+              "one_to_one_conflict": 1,
+              "wrong_class_candidate": 11,
+              "poor_localization_candidate": 13,
+              "no_matching_candidate_at_floor": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "best-new.pt",
+      "sha256": "cfc5e74a43bf1a0e23b633f86dedf2a2d08c060762750355f058872e6bc26566",
+      "best_f1_threshold": 0.49,
+      "max_recall_under_fp_budget": {
+        "0.25": 0.49,
+        "0.5": 0.14,
+        "1.0": 0.03
+      },
+      "thresholds": {
+        "0.001": {
+          "overall": {
+            "threshold": 0.001,
+            "tp": 495,
+            "fp": 1628,
+            "fn": 125,
+            "precision": 0.23316062176165803,
+            "recall": 0.7983870967741935,
+            "f1": 0.36091870215092964,
+            "fp_per_image": 4.318302387267905,
+            "background_fp": 130,
+            "background_images_with_fp": 19,
+            "images_with_fp": 269
+          },
+          "by_size": [
+            {
+              "size": "small",
+              "gt": 35,
+              "tp": 12,
+              "fn": 23,
+              "images_with_gt": 10,
+              "recall": 0.34285714285714286,
+              "recall_ci95": [
+                0.17391304347826086,
+                0.7333333333333333
+              ]
+            },
+            {
+              "size": "medium",
+              "gt": 171,
+              "tp": 128,
+              "fn": 43,
+              "images_with_gt": 74,
+              "recall": 0.7485380116959064,
+              "recall_ci95": [
+                0.6428463203463204,
+                0.8387165117550573
+              ]
+            },
+            {
+              "size": "large",
+              "gt": 414,
+              "tp": 355,
+              "fn": 59,
+              "images_with_gt": 315,
+              "recall": 0.857487922705314,
+              "recall_ci95": [
+                0.8026281595360544,
+                0.9058546217217142
+              ]
+            }
+          ],
+          "by_class_size": {
+            "airplane": {
+              "small": {
+                "gt": 1,
+                "fn": 1
+              },
+              "medium": {
+                "gt": 23,
+                "fn": 9
+              },
+              "large": {
+                "gt": 140,
+                "fn": 26
+              }
+            },
+            "balloon": {
+              "small": {
+                "gt": 22,
+                "fn": 17
+              },
+              "medium": {
+                "gt": 34,
+                "fn": 3
+              },
+              "large": {
+                "gt": 41,
+                "fn": 4
+              }
+            },
+            "bird": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 46,
+                "fn": 15
+              },
+              "large": {
+                "gt": 87,
+                "fn": 6
+              }
+            },
+            "helicopter": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 9,
+                "fn": 2
+              },
+              "large": {
+                "gt": 87,
+                "fn": 12
+              }
+            },
+            "kite": {
+              "small": {
+                "gt": 12,
+                "fn": 5
+              },
+              "medium": {
+                "gt": 59,
+                "fn": 14
+              },
+              "large": {
+                "gt": 59,
+                "fn": 11
+              }
+            }
+          },
+          "diagnoses_by_size": {
+            "small": {
+              "below_threshold": 0,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 12,
+              "poor_localization_candidate": 4,
+              "no_matching_candidate_at_floor": 7
+            },
+            "medium": {
+              "below_threshold": 0,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 8,
+              "poor_localization_candidate": 15,
+              "no_matching_candidate_at_floor": 20
+            },
+            "large": {
+              "below_threshold": 0,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 12,
+              "poor_localization_candidate": 34,
+              "no_matching_candidate_at_floor": 13
+            }
+          }
+        },
+        "0.03": {
+          "overall": {
+            "tp": 456,
+            "fp": 319,
+            "fn": 164,
+            "precision": 0.5883870967741935,
+            "recall": 0.7354838709677419,
+            "f1": 0.6537634408602151,
+            "fp_per_image": 0.8461538461538461,
+            "background_fp": 48,
+            "background_images_with_fp": 19,
+            "images_with_fp": 160
+          },
+          "by_size": [
+            {
+              "size": "small",
+              "gt": 35,
+              "tp": 10,
+              "fn": 25,
+              "images_with_gt": 10,
+              "recall": 0.2857142857142857,
+              "recall_ci95": [
+                0.13333333333333333,
+                0.6
+              ]
+            },
+            {
+              "size": "medium",
+              "gt": 171,
+              "tp": 112,
+              "fn": 59,
+              "images_with_gt": 74,
+              "recall": 0.6549707602339181,
+              "recall_ci95": [
+                0.5492928884784115,
+                0.7514149974319465
+              ]
+            },
+            {
+              "size": "large",
+              "gt": 414,
+              "tp": 334,
+              "fn": 80,
+              "images_with_gt": 315,
+              "recall": 0.8067632850241546,
+              "recall_ci95": [
+                0.7477871167825538,
+                0.8589124777862401
+              ]
+            }
+          ],
+          "by_class_size": {
+            "airplane": {
+              "small": {
+                "gt": 1,
+                "fn": 1
+              },
+              "medium": {
+                "gt": 23,
+                "fn": 13
+              },
+              "large": {
+                "gt": 140,
+                "fn": 31
+              }
+            },
+            "balloon": {
+              "small": {
+                "gt": 22,
+                "fn": 17
+              },
+              "medium": {
+                "gt": 34,
+                "fn": 5
+              },
+              "large": {
+                "gt": 41,
+                "fn": 5
+              }
+            },
+            "bird": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 46,
+                "fn": 19
+              },
+              "large": {
+                "gt": 87,
+                "fn": 17
+              }
+            },
+            "helicopter": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 9,
+                "fn": 2
+              },
+              "large": {
+                "gt": 87,
+                "fn": 15
+              }
+            },
+            "kite": {
+              "small": {
+                "gt": 12,
+                "fn": 7
+              },
+              "medium": {
+                "gt": 59,
+                "fn": 20
+              },
+              "large": {
+                "gt": 59,
+                "fn": 12
+              }
+            }
+          },
+          "diagnoses_by_size": {
+            "small": {
+              "below_threshold": 2,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 12,
+              "poor_localization_candidate": 4,
+              "no_matching_candidate_at_floor": 7
+            },
+            "medium": {
+              "below_threshold": 16,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 8,
+              "poor_localization_candidate": 15,
+              "no_matching_candidate_at_floor": 20
+            },
+            "large": {
+              "below_threshold": 21,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 12,
+              "poor_localization_candidate": 34,
+              "no_matching_candidate_at_floor": 13
+            }
+          }
+        },
+        "0.14": {
+          "overall": {
+            "tp": 418,
+            "fp": 186,
+            "fn": 202,
+            "precision": 0.6920529801324503,
+            "recall": 0.6741935483870968,
+            "f1": 0.6830065359477124,
+            "fp_per_image": 0.493368700265252,
+            "background_fp": 37,
+            "background_images_with_fp": 18,
+            "images_with_fp": 118
+          },
+          "by_size": [
+            {
+              "size": "small",
+              "gt": 35,
+              "tp": 7,
+              "fn": 28,
+              "images_with_gt": 10,
+              "recall": 0.2,
+              "recall_ci95": [
+                0.06666666666666667,
+                0.48148148148148145
+              ]
+            },
+            {
+              "size": "medium",
+              "gt": 171,
+              "tp": 100,
+              "fn": 71,
+              "images_with_gt": 74,
+              "recall": 0.5847953216374269,
+              "recall_ci95": [
+                0.47712136578769443,
+                0.6885300184561935
+              ]
+            },
+            {
+              "size": "large",
+              "gt": 414,
+              "tp": 311,
+              "fn": 103,
+              "images_with_gt": 315,
+              "recall": 0.751207729468599,
+              "recall_ci95": [
+                0.6940639269406392,
+                0.8056302904592169
+              ]
+            }
+          ],
+          "by_class_size": {
+            "airplane": {
+              "small": {
+                "gt": 1,
+                "fn": 1
+              },
+              "medium": {
+                "gt": 23,
+                "fn": 13
+              },
+              "large": {
+                "gt": 140,
+                "fn": 36
+              }
+            },
+            "balloon": {
+              "small": {
+                "gt": 22,
+                "fn": 19
+              },
+              "medium": {
+                "gt": 34,
+                "fn": 9
+              },
+              "large": {
+                "gt": 41,
+                "fn": 9
+              }
+            },
+            "bird": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 46,
+                "fn": 22
+              },
+              "large": {
+                "gt": 87,
+                "fn": 20
+              }
+            },
+            "helicopter": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 9,
+                "fn": 2
+              },
+              "large": {
+                "gt": 87,
+                "fn": 19
+              }
+            },
+            "kite": {
+              "small": {
+                "gt": 12,
+                "fn": 8
+              },
+              "medium": {
+                "gt": 59,
+                "fn": 25
+              },
+              "large": {
+                "gt": 59,
+                "fn": 19
+              }
+            }
+          },
+          "diagnoses_by_size": {
+            "small": {
+              "below_threshold": 5,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 12,
+              "poor_localization_candidate": 4,
+              "no_matching_candidate_at_floor": 7
+            },
+            "medium": {
+              "below_threshold": 28,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 8,
+              "poor_localization_candidate": 15,
+              "no_matching_candidate_at_floor": 20
+            },
+            "large": {
+              "below_threshold": 44,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 12,
+              "poor_localization_candidate": 34,
+              "no_matching_candidate_at_floor": 13
+            }
+          }
+        },
+        "0.49": {
+          "overall": {
+            "tp": 378,
+            "fp": 88,
+            "fn": 242,
+            "precision": 0.8111587982832618,
+            "recall": 0.6096774193548387,
+            "f1": 0.6961325966850828,
+            "fp_per_image": 0.23342175066312998,
+            "background_fp": 21,
+            "background_images_with_fp": 13,
+            "images_with_fp": 63
+          },
+          "by_size": [
+            {
+              "size": "small",
+              "gt": 35,
+              "tp": 3,
+              "fn": 32,
+              "images_with_gt": 10,
+              "recall": 0.08571428571428572,
+              "recall_ci95": [
+                0.0,
+                0.23809523809523808
+              ]
+            },
+            {
+              "size": "medium",
+              "gt": 171,
+              "tp": 81,
+              "fn": 90,
+              "images_with_gt": 74,
+              "recall": 0.47368421052631576,
+              "recall_ci95": [
+                0.36464088397790057,
+                0.5828579067990832
+              ]
+            },
+            {
+              "size": "large",
+              "gt": 414,
+              "tp": 294,
+              "fn": 120,
+              "images_with_gt": 315,
+              "recall": 0.7101449275362319,
+              "recall_ci95": [
+                0.6503313292119008,
+                0.7676543337705068
+              ]
+            }
+          ],
+          "by_class_size": {
+            "airplane": {
+              "small": {
+                "gt": 1,
+                "fn": 1
+              },
+              "medium": {
+                "gt": 23,
+                "fn": 16
+              },
+              "large": {
+                "gt": 140,
+                "fn": 42
+              }
+            },
+            "balloon": {
+              "small": {
+                "gt": 22,
+                "fn": 21
+              },
+              "medium": {
+                "gt": 34,
+                "fn": 13
+              },
+              "large": {
+                "gt": 41,
+                "fn": 10
+              }
+            },
+            "bird": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 46,
+                "fn": 25
+              },
+              "large": {
+                "gt": 87,
+                "fn": 25
+              }
+            },
+            "helicopter": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 9,
+                "fn": 4
+              },
+              "large": {
+                "gt": 87,
+                "fn": 20
+              }
+            },
+            "kite": {
+              "small": {
+                "gt": 12,
+                "fn": 10
+              },
+              "medium": {
+                "gt": 59,
+                "fn": 32
+              },
+              "large": {
+                "gt": 59,
+                "fn": 23
+              }
+            }
+          },
+          "diagnoses_by_size": {
+            "small": {
+              "below_threshold": 9,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 12,
+              "poor_localization_candidate": 4,
+              "no_matching_candidate_at_floor": 7
+            },
+            "medium": {
+              "below_threshold": 47,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 8,
+              "poor_localization_candidate": 15,
+              "no_matching_candidate_at_floor": 20
+            },
+            "large": {
+              "below_threshold": 61,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 12,
+              "poor_localization_candidate": 34,
+              "no_matching_candidate_at_floor": 13
+            }
+          }
+        },
+        "0.7": {
+          "overall": {
+            "tp": 337,
+            "fp": 57,
+            "fn": 283,
+            "precision": 0.8553299492385786,
+            "recall": 0.5435483870967742,
+            "f1": 0.6646942800788955,
+            "fp_per_image": 0.15119363395225463,
+            "background_fp": 15,
+            "background_images_with_fp": 8,
+            "images_with_fp": 42
+          },
+          "by_size": [
+            {
+              "size": "small",
+              "gt": 35,
+              "tp": 2,
+              "fn": 33,
+              "images_with_gt": 10,
+              "recall": 0.05714285714285714,
+              "recall_ci95": [
+                0.0,
+                0.2222222222222222
+              ]
+            },
+            {
+              "size": "medium",
+              "gt": 171,
+              "tp": 69,
+              "fn": 102,
+              "images_with_gt": 74,
+              "recall": 0.40350877192982454,
+              "recall_ci95": [
+                0.2926796834457706,
+                0.5177719753131504
+              ]
+            },
+            {
+              "size": "large",
+              "gt": 414,
+              "tp": 266,
+              "fn": 148,
+              "images_with_gt": 315,
+              "recall": 0.642512077294686,
+              "recall_ci95": [
+                0.5801344813605382,
+                0.7022900763358778
+              ]
+            }
+          ],
+          "by_class_size": {
+            "airplane": {
+              "small": {
+                "gt": 1,
+                "fn": 1
+              },
+              "medium": {
+                "gt": 23,
+                "fn": 18
+              },
+              "large": {
+                "gt": 140,
+                "fn": 50
+              }
+            },
+            "balloon": {
+              "small": {
+                "gt": 22,
+                "fn": 21
+              },
+              "medium": {
+                "gt": 34,
+                "fn": 16
+              },
+              "large": {
+                "gt": 41,
+                "fn": 10
+              }
+            },
+            "bird": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 46,
+                "fn": 26
+              },
+              "large": {
+                "gt": 87,
+                "fn": 34
+              }
+            },
+            "helicopter": {
+              "small": {
+                "gt": 0,
+                "fn": 0
+              },
+              "medium": {
+                "gt": 9,
+                "fn": 4
+              },
+              "large": {
+                "gt": 87,
+                "fn": 27
+              }
+            },
+            "kite": {
+              "small": {
+                "gt": 12,
+                "fn": 11
+              },
+              "medium": {
+                "gt": 59,
+                "fn": 38
+              },
+              "large": {
+                "gt": 59,
+                "fn": 27
+              }
+            }
+          },
+          "diagnoses_by_size": {
+            "small": {
+              "below_threshold": 10,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 12,
+              "poor_localization_candidate": 4,
+              "no_matching_candidate_at_floor": 7
+            },
+            "medium": {
+              "below_threshold": 59,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 8,
+              "poor_localization_candidate": 15,
+              "no_matching_candidate_at_floor": 20
+            },
+            "large": {
+              "below_threshold": 89,
+              "one_to_one_conflict": 0,
+              "wrong_class_candidate": 12,
+              "poor_localization_candidate": 34,
+              "no_matching_candidate_at_floor": 13
+            }
+          }
+        }
+      }
+    }
+  ]
+}
