@@ -1,23 +1,42 @@
-from ultralytics import YOLO
-import cv2
+import argparse
+from pathlib import Path
 
-model = YOLO('C:/object-detection-realtime/best-new.pt')
+from inference import DEFAULT_WEIGHTS, annotate, load_model
 
-image_folder = 'C:/object-detection-realtime/image-detection/images'
-output_folder = 'C:/object-detection-realtime/image-detection/results'
 
-import os
-image_files = [f for f in os.listdir(image_folder) if f.endswith(('.jpg', '.png', '.jpeg'))]
+def main():
+    parser = argparse.ArgumentParser(description="Run detection on a folder of images")
+    parser.add_argument("source", type=Path)
+    parser.add_argument("--weights", type=Path, default=DEFAULT_WEIGHTS)
+    parser.add_argument("--output", type=Path, default=Path("runs/images"))
+    parser.add_argument("--conf", type=float, default=0.7)
+    args = parser.parse_args()
+    if not 0 <= args.conf <= 1:
+        parser.error("--conf must be between 0 and 1")
 
-for image_file in image_files:
-    image_path = os.path.join(image_folder, image_file)
-   
-    results = model.predict(source=image_path, save=True, save_dir=output_folder)
+    if not args.source.is_dir():
+        parser.error(f"Image directory not found: {args.source}")
+    if args.source.resolve() == args.output.resolve():
+        parser.error("Use a separate output directory")
+    images = sorted(p for p in args.source.iterdir()
+                    if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png"})
+    if not images:
+        parser.error("No JPG or PNG images found")
 
-    result_image = results[0].plot()
-    cv2.imshow('Detection Results', result_image)
-    
-    if cv2.waitKey(0) & 0xFF == ord('q'):  
-        break
+    import cv2
 
-cv2.destroyAllWindows()
+    model = load_model(args.weights)
+    args.output.mkdir(parents=True, exist_ok=True)
+    for path in images:
+        frame = cv2.imread(str(path))
+        if frame is None:
+            print(f"Skipping unreadable image: {path.name}")
+            continue
+        target = args.output / path.name
+        if not cv2.imwrite(str(target), annotate(model, frame, args.conf)):
+            raise OSError(f"Could not write {target}")
+        print(target)
+
+
+if __name__ == "__main__":
+    main()

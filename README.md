@@ -1,2 +1,52 @@
-My Dataset is all annotated by me and can be accessed by the following link:
-https://app.roboflow.com/kyumos-workspace/object-detection-drones/browse?queryText=&pageSize=50&startingIndex=0&browseQuery=true
+# Obstacle detection in drones
+
+This started as my MSc project on using YOLO for detecting aerial obstacles in real time. The repo contains two trained checkpoints, the original project report and a few experiments with desktop capture, webcam footage and a simulated drone.
+
+[Project report](Realtime%20Object%20Detection%20in%20Drones%20using%20YOLO.pdf)
+
+## Dataset
+
+I annotated the images in [Roboflow](https://app.roboflow.com/kyumos-workspace/object-detection-drones). The five classes are airplane, balloon, bird, helicopter and kite.
+
+Dataset version 4 (6 December 2024) contains 4,493 images after preprocessing and training augmentation: 3,927 train, 377 validation and 189 test. The original project contains 1,875 images. The exported images were resized to 640 x 640. Version 4 is available for comparison with the saved models, but the exact training version/settings for each checkpoint still need to be recovered from the original training notebook.
+
+## Running detection
+
+Install the dependencies in a Python environment:
+
+```bash
+pip install -r requirements.txt
+python newdetect.py path/to/images
+python webcam.py
+```
+
+By default both scripts use `best-new.pt` and confidence 0.7. Use `--weights best1.pt` to try the other checkpoint. Image detections are saved to `runs/images`.
+
+For screen capture:
+
+```bash
+python detect1.py
+python detect2.py --video runs/comparison.avi
+```
+
+The second script shows the original and annotated frames side by side. Recording FPS is a playback setting, not a measured inference rate. Press q to close the display.
+
+## Comparing the checkpoints
+
+Export the Roboflow dataset in YOLO format and pass the path to its `data.yaml`. Make sure the image paths in the YAML resolve on your machine.
+
+```bash
+python evaluate.py --data data/data.yaml --split val --device cpu --output runs/val-v4
+```
+
+This evaluates both checkpoints with the same image size, split and batch size, saving plots and a JSON summary of precision, recall and mAP. Use the validation split for model selection and reserve the test split for final evaluation. There are no new measured results in this repo yet.
+
+The original `game.py` and `screen.py` are earlier Pygame experiments and are kept for reference. They have not been validated with the current inference code. The avoidance logic is a 2D screen-space heuristic, not a tested flight controller; detection accuracy alone does not demonstrate collision avoidance or cloud deployment.
+
+## Tests
+
+```bash
+python -m unittest -v
+```
+
+These check the frame-handling and metrics helpers without requiring a GPU or a camera. End-to-end inference still needs to be tested with the saved checkpoints.

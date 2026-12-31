@@ -1,55 +1,38 @@
-from ultralytics import YOLO
-import cv2
-import numpy as np
-import os
+import argparse
+from pathlib import Path
 
-model = YOLO(r'C:\object-detection-realtime\best-new.pt')
+from inference import DEFAULT_WEIGHTS, annotate, load_model
 
-output_dir = r'C:\object-detection-realtime\screen-detects'
-os.makedirs(output_dir, exist_ok=True)
 
-cap = cv2.VideoCapture(0)
+def main():
+    parser = argparse.ArgumentParser(description="Run detection on a webcam")
+    parser.add_argument("--camera", type=int, default=0)
+    parser.add_argument("--weights", type=Path, default=DEFAULT_WEIGHTS)
+    parser.add_argument("--conf", type=float, default=0.7)
+    args = parser.parse_args()
+    if not 0 <= args.conf <= 1:
+        parser.error("--conf must be between 0 and 1")
 
-if not cap.isOpened():
-    print("Error")
-    exit()
+    import cv2
 
-print("q to stop")
+    model = load_model(args.weights)
+    cap = cv2.VideoCapture(args.camera)
+    try:
+        if not cap.isOpened():
+            raise RuntimeError(f"Could not open camera {args.camera}")
+        print("Press q to stop")
+        while True:
+            ok, frame = cap.read()
+            if not ok:
+                print("Could not read the next frame")
+                break
+            cv2.imshow("Webcam detection", annotate(model, frame, args.conf))
+            if cv2.waitKey(1) & 0xFF == ord("q"):
+                break
+    finally:
+        cap.release()
+        cv2.destroyAllWindows()
 
-frame_count = 0
-while True:
-    ret, frame = cap.read()
-    
-    if not ret:
-        print("Error: Failed to capture frame.")
-        break
 
-    resized_frame = cv2.resize(frame, (640, 640))
-
-    results = model(resized_frame, conf=0.7)
-
-    if results[0].boxes is not None:
-        boxes = results[0].boxes.xyxy.tolist()
-        classes = results[0].boxes.cls.tolist()
-        confidences = results[0].boxes.conf.tolist()
-        names = results[0].names
-
-        for box, cls in zip(boxes, classes):
-            x1, y1, x2, y2 = [int(coord) for coord in box]
-            label = f"{names[int(cls)]} {confidences[classes.index(cls)]:.2f}"
-            color = (0, 255, 0)
-            cv2.rectangle(frame, (x1, y1), (x2, y2), color, 2)
-            cv2.putText(frame, label, (x1, y1 - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
-
-    output_filename = os.path.join(output_dir, f"frame_{frame_count}.jpg")
-    cv2.imwrite(output_filename, frame)
-
-    print(f"Saved frame: {output_filename}")
-
-    if cv2.waitKey(1) & 0xFF == ord('q'):
-        break
-
-    frame_count += 1
-
-cap.release()
-cv2.destroyAllWindows()
+if __name__ == "__main__":
+    main()

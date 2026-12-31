@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+runs/
+screen-detects/
+screen_detection_output.avi
+data/

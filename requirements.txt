@@ -1,0 +1,5 @@
+ultralytics>=8,<9
+opencv-python
+numpy
+mss
+PyYAML
