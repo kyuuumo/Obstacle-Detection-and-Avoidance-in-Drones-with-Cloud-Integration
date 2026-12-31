@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock
 
-from evaluate import class_names, scores, sha256
+from evaluate import class_names, per_class_scores, scores, sha256
 from inference import annotate
 
 
@@ -32,6 +32,18 @@ class InferenceTests(unittest.TestCase):
     def test_dataset_class_order(self):
         self.assertEqual(class_names(["bird", "kite"]), {0: "bird", 1: "kite"})
         self.assertEqual(class_names({"0": "kite", "1": "bird"}), {0: "kite", 1: "bird"})
+
+    def test_per_class_scores(self):
+        metrics = Mock()
+        metrics.box.ap_class_index = [1, 4]
+        metrics.names = {1: "balloon", 4: "kite"}
+        metrics.class_result.side_effect = [(0.8, 0.6, 0.7, 0.5), (0.5, 0.4, 0.6, 0.3)]
+        self.assertEqual(per_class_scores(metrics), [
+            {"class_id": 1, "name": "balloon", "precision": 0.8, "recall": 0.6,
+             "map50": 0.7, "map50_95": 0.5},
+            {"class_id": 4, "name": "kite", "precision": 0.5, "recall": 0.4,
+             "map50": 0.6, "map50_95": 0.3},
+        ])
 
     def test_checkpoint_hash(self):
         with tempfile.TemporaryDirectory() as folder:

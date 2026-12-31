@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-31",
+  "checkpoint_source_commit": "b2caabdd9745f65d00f687c0af2d10d2e28552b1",
+  "dataset": {
+    "project": "kyumos-workspace/object-detection-drones",
+    "version": 4,
+    "url": "https://universe.roboflow.com/kyumos-workspace/object-detection-drones/dataset/4",
+    "format": "yolov8",
+    "archive_sha256": "216a1f079288d49d9cb02c2cd30fba28e58285dba78b0878e2ce9d03897efd6b",
+    "source_yaml_sha256": "3f73c79d4986d74f5b902cb217785033f38637ed2a61dd5a2614f2e1c7285fcf",
+    "validation_images": 377,
+    "validation_instances": 620,
+    "validation_background_images": 19,
+    "test_images_not_evaluated": 189,
+    "validation_class_counts": {
+      "airplane": 164,
+      "balloon": 97,
+      "bird": 133,
+      "helicopter": 96,
+      "kite": 130
+    }
+  },
+  "validation": {
+    "split": "val",
+    "imgsz": 640,
+    "batch": 8,
+    "conf": 0.001,
+    "iou": 0.7,
+    "ultralytics": "8.3.52",
+    "classes": {
+      "0": "airplane",
+      "1": "balloon",
+      "2": "bird",
+      "3": "helicopter",
+      "4": "kite"
+    }
+  },
+  "cpu": {
+    "hardware": "AMD EPYC 9V74 80-Core Processor (shared VM)",
+    "python": "3.12.16",
+    "torch": "2.5.1+cpu",
+    "threads": 2,
+    "models": [
+      {
+        "checkpoint": "best1.pt",
+        "sha256": "fb8717674f5f413192fd2c8f1c8ad69d20dbe853073da904588a379e01085eda",
+        "precision": 0.7619777257180813,
+        "recall": 0.6636305368440583,
+        "map50": 0.7341409177970257,
+        "map50_95": 0.4696990364531732,
+        "checkpoint_info": {
+          "date": "2024-12-06T16:36:33.348534",
+          "ultralytics_version": "8.3.44",
+          "training_args": {
+            "imgsz": 640,
+            "epochs": 50,
+            "batch": 16,
+            "patience": 100,
+            "optimizer": "auto",
+            "lr0": 0.01,
+            "lrf": 0.01
+          }
+        },
+        "per_class": [
+          {
+            "class_id": 0,
+            "name": "airplane",
+            "precision": 0.748553692041599,
+            "recall": 0.6341463414634146,
+            "map50": 0.7115188009424702,
+            "map50_95": 0.4942894002565712
+          },
+          {
+            "class_id": 1,
+            "name": "balloon",
+            "precision": 0.8289630464005285,
+            "recall": 0.6995379633227617,
+            "map50": 0.7653867823529402,
+            "map50_95": 0.5272960479677548
+          },
+          {
+            "class_id": 2,
+            "name": "bird",
+            "precision": 0.8083961437083101,
+            "recall": 0.6344683794341152,
+            "map50": 0.7556358390409168,
+            "map50_95": 0.4493533307040599
+          },
+          {
+            "class_id": 3,
+            "name": "helicopter",
+            "precision": 0.7884277905509177,
+            "recall": 0.75,
+            "map50": 0.8225216247140931,
+            "map50_95": 0.5416542587057991
+          },
+          {
+            "class_id": 4,
+            "name": "kite",
+            "precision": 0.6355479558890511,
+            "recall": 0.6,
+            "map50": 0.6156415419347088,
+            "map50_95": 0.33590214463168055
+          }
+        ],
+        "speed_ms_per_image": {
+          "preprocess": 8.719227358264064,
+          "inference": 940.3365290765737,
+          "loss": 0.017579733851101415,
+          "postprocess": 3.7830362901763515
+        }
+      },
+      {
+        "checkpoint": "best-new.pt",
+        "sha256": "cfc5e74a43bf1a0e23b633f86dedf2a2d08c060762750355f058872e6bc26566",
+        "precision": 0.7937670444167045,
+        "recall": 0.6263633629281034,
+        "map50": 0.7328577148623836,
+        "map50_95": 0.48875148942016705,
+        "checkpoint_info": {
+          "date": "2024-12-21T05:24:20.527349",
+          "ultralytics_version": "8.3.52",
+          "training_args": {
+            "imgsz": 640,
+            "epochs": 100,
+            "batch": 16,
+            "patience": 100,
+            "optimizer": "auto",
+            "lr0": 0.001,
+            "lrf": 0.01
+          }
+        },
+        "per_class": [
+          {
+            "class_id": 0,
+            "name": "airplane",
+            "precision": 0.8949490256446069,
+            "recall": 0.6233646982727621,
+            "map50": 0.7626650124941508,
+            "map50_95": 0.5405176868940752
+          },
+          {
+            "class_id": 1,
+            "name": "balloon",
+            "precision": 0.743488752821694,
+            "recall": 0.5670103092783505,
+            "map50": 0.7354184321408554,
+            "map50_95": 0.5441540034224956
+          },
+          {
+            "class_id": 2,
+            "name": "bird",
+            "precision": 0.8733770038125581,
+            "recall": 0.6223412556680097,
+            "map50": 0.7660628206544848,
+            "map50_95": 0.4804328306777214
+          },
+          {
+            "class_id": 3,
+            "name": "helicopter",
+            "precision": 0.8359108770787579,
+            "recall": 0.8020833333333334,
+            "map50": 0.8538002233916946,
+            "map50_95": 0.5647422694543177
+          },
+          {
+            "class_id": 4,
+            "name": "kite",
+            "precision": 0.621109562725906,
+            "recall": 0.517017218088061,
+            "map50": 0.5463420856307326,
+            "map50_95": 0.3139106566522249
+          }
+        ],
+        "speed_ms_per_image": {
+          "preprocess": 8.452005032202926,
+          "inference": 892.6736669768072,
+          "loss": 0.0005887737324762725,
+          "postprocess": 5.307878676396783
+        }
+      }
+    ]
+  },
+  "gpu": {
+    "hardware": "NVIDIA Tesla T4 (Colab free runtime)",
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "numpy_compatibility": "Aliased removed numpy.trapz to numpy.trapezoid for Ultralytics 8.3.52.",
+    "models": [
+      {
+        "checkpoint": "best1.pt",
+        "sha256": "fb8717674f5f413192fd2c8f1c8ad69d20dbe853073da904588a379e01085eda",
+        "precision": 0.7619777521343591,
+        "recall": 0.6636305717929745,
+        "map50": 0.7341409177970257,
+        "map50_95": 0.4696990364531732,
+        "speed_ms_per_image": {
+          "preprocess": 0.7659756536509061,
+          "inference": 9.149386332585262,
+          "loss": 0.007281569017971858,
+          "postprocess": 1.8018341823345154
+        },
+        "per_class": [
+          {
+            "name": "airplane",
+            "precision": 0.74855342513899,
+            "recall": 0.6341463414634146,
+            "map50": 0.7115188009424702,
+            "map50_95": 0.4942894002565712
+          },
+          {
+            "name": "balloon",
+            "precision": 0.8289630427906117,
+            "recall": 0.6995379456666005,
+            "map50": 0.7653867823529402,
+            "map50_95": 0.5272960479677548
+          },
+          {
+            "name": "bird",
+            "precision": 0.8083961905751574,
+            "recall": 0.6344685718348567,
+            "map50": 0.7556358390409168,
+            "map50_95": 0.4493533307040599
+          },
+          {
+            "name": "helicopter",
+            "precision": 0.7884280288479713,
+            "recall": 0.75,
+            "map50": 0.8225216247140931,
+            "map50_95": 0.5416542587057991
+          },
+          {
+            "name": "kite",
+            "precision": 0.6355480733190648,
+            "recall": 0.6,
+            "map50": 0.6156415419347088,
+            "map50_95": 0.33590214463168055
+          }
+        ]
+      },
+      {
+        "checkpoint": "best-new.pt",
+        "sha256": "cfc5e74a43bf1a0e23b633f86dedf2a2d08c060762750355f058872e6bc26566",
+        "precision": 0.7937669000981096,
+        "recall": 0.6263634117337474,
+        "map50": 0.7328577148623836,
+        "map50_95": 0.48875148942016705,
+        "speed_ms_per_image": {
+          "preprocess": 0.650078927806581,
+          "inference": 9.176780437601025,
+          "loss": 0.0015304322584238231,
+          "postprocess": 1.6066895239549228
+        },
+        "per_class": [
+          {
+            "name": "airplane",
+            "precision": 0.894949020536445,
+            "recall": 0.6233646642443056,
+            "map50": 0.7626650124941508,
+            "map50_95": 0.5405176868940752
+          },
+          {
+            "name": "balloon",
+            "precision": 0.7434880885285539,
+            "recall": 0.5670103092783505,
+            "map50": 0.7354184321408554,
+            "map50_95": 0.5441540034224956
+          },
+          {
+            "name": "bird",
+            "precision": 0.8733770400128356,
+            "recall": 0.6223414582171809,
+            "map50": 0.7660628206544848,
+            "map50_95": 0.4804328306777214
+          },
+          {
+            "name": "helicopter",
+            "precision": 0.8359107544993276,
+            "recall": 0.8020833333333334,
+            "map50": 0.8538002233916946,
+            "map50_95": 0.5647422694543177
+          },
+          {
+            "name": "kite",
+            "precision": 0.6211095969133854,
+            "recall": 0.517017293595567,
+            "map50": 0.5463420856307326,
+            "map50_95": 0.3139106566522249
+          }
+        ]
+      }
+    ]
+  }
+}

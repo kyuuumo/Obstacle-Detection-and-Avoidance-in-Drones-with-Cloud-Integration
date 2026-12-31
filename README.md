@@ -39,7 +39,7 @@ Export the Roboflow dataset in YOLO format and pass the path to its `data.yaml`.
 python evaluate.py --data data/data.yaml --split val --device cpu --output runs/val-v4
 ```
 
-This evaluates both checkpoints with the same image size, split and batch size, saving plots and a JSON summary of precision, recall and mAP. Use the validation split for model selection and reserve the test split for final evaluation. There are no new measured results in this repo yet.
+This evaluates both checkpoints with the same image size, split and batch size, saving plots and a JSON summary of precision, recall, mAP, per-class scores and inference latency. Use the validation split for model selection and reserve the test split for final evaluation. Both checkpoints have now been re-evaluated on version 4. See the [validation results and plots](research/validation-v4-640.md).
 
 The original `game.py` and `screen.py` are earlier Pygame experiments and are kept for reference. They have not been validated with the current inference code. The avoidance logic is a 2D screen-space heuristic, not a tested flight controller; detection accuracy alone does not demonstrate collision avoidance or cloud deployment.
 
