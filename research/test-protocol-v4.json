@@ -1,0 +1,49 @@
+{
+  "protocol_version": 1,
+  "frozen_from_validation_commit": "262d3936285a70631dd6e6f653d165076e81f384",
+  "dataset_version": 4,
+  "split": "test",
+  "expected_images": 189,
+  "source_image_size": 640,
+  "archive_sha256": "216a1f079288d49d9cb02c2cd30fba28e58285dba78b0878e2ce9d03897efd6b",
+  "source_yaml_sha256": "3f73c79d4986d74f5b902cb217785033f38637ed2a61dd5a2614f2e1c7285fcf",
+  "classes": ["airplane", "balloon", "bird", "helicopter", "kite"],
+  "checkpoint_sha256": {
+    "best1.pt": "fb8717674f5f413192fd2c8f1c8ad69d20dbe853073da904588a379e01085eda",
+    "best-new.pt": "cfc5e74a43bf1a0e23b633f86dedf2a2d08c060762750355f058872e6bc26566"
+  },
+  "evaluator_dependencies_sha256": {
+    "threshold_analysis.py": "2d3bdbdb6be8c90834ce2139ed5239204f6e5e4e750fba03394c44dfb7195b19",
+    "size_analysis.py": "2a0e5b048ce2389d0c48ed13efb63e75248b2ed0d83c988d6f5d0038a51a69b6",
+    "resolution_analysis.py": "b2dd6cbbc67ff3726a05f14c079464ec550a0fa7d380aea8a7cc6a2e45d06691",
+    "fusion_analysis.py": "cf14033d626b2df6b8607ba277911cd1415f2a70ab0961010443a07f14937ad4"
+  },
+  "ultralytics": "8.3.52",
+  "torch": "2.14.1+cu130",
+  "target_hardware": "Tesla T4",
+  "precision": "FP32",
+  "batch": 8,
+  "confidence_floor": 0.001,
+  "single_scale_nms_iou": 0.7,
+  "single_scale_max_det": 300,
+  "match_iou": 0.5,
+  "fusion_iou": 0.5,
+  "fusion_max_det": 300,
+  "size_cutoffs_px2": [1024, 9216],
+  "bootstrap_resamples": 5000,
+  "bootstrap_seed": 42,
+  "selection_budget_validation_only": 0.5,
+  "candidates": [
+    {"checkpoint": "best1.pt", "name": "original", "imgsz": [640], "cutoff": 0.7, "gate_high_predicted_area_lt": null},
+    {"checkpoint": "best1.pt", "name": "tuned_640", "imgsz": [640], "cutoff": 0.26, "gate_high_predicted_area_lt": null},
+    {"checkpoint": "best1.pt", "name": "gated_fusion", "imgsz": [640, 1280], "cutoff": 0.29, "gate_high_predicted_area_lt": 1024},
+    {"checkpoint": "best-new.pt", "name": "original", "imgsz": [640], "cutoff": 0.7, "gate_high_predicted_area_lt": null},
+    {"checkpoint": "best-new.pt", "name": "tuned_640", "imgsz": [640], "cutoff": 0.14, "gate_high_predicted_area_lt": null},
+    {"checkpoint": "best-new.pt", "name": "gated_fusion", "imgsz": [640, 1280], "cutoff": 0.37, "gate_high_predicted_area_lt": 9216}
+  ],
+  "primary_comparisons": ["gated_fusion vs tuned_640 per checkpoint"],
+  "secondary_comparisons": ["tuned_640 vs original per checkpoint"],
+  "primary_metric": "overall object recall, observed false positives per image reported alongside",
+  "secondary_metrics": ["TP", "FP", "FN", "precision", "F1", "background FP", "per-class recall", "per-size recall", "image-bootstrap recall intervals", "paired recall difference", "component-sum pipeline timing"],
+  "no_test_threshold_selection": true
+}
