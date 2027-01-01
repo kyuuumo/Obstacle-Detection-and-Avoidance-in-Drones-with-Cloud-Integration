@@ -39,7 +39,9 @@ Export the Roboflow dataset in YOLO format and pass the path to its `data.yaml`.
 python evaluate.py --data data/data.yaml --split val --device cpu --output runs/val-v4
 ```
 
-This evaluates both checkpoints with the same image size, split and batch size, saving plots and a JSON summary of precision, recall, mAP, per-class scores and inference latency. Use the validation split for model selection and reserve the test split for final evaluation. Both checkpoints have now been re-evaluated on version 4. See the [validation results and plots](research/validation-v4-640.md). The [confidence threshold and false-negative analysis](research/threshold-v4-640.md) compares both checkpoints at fixed cutoffs and records the recall/false-positive trade-off. The [object-size analysis](research/object-size-v4-640.md) breaks down those misses by annotated bounding-box area. The [resolution experiment](research/resolution-v4.md) compares 640, 960 and 1280px inference at matched false-positive workloads. The [multi-scale fusion experiment](research/fusion-v4.md) tests whether adding selected high-resolution predictions recovers small objects.
+This evaluates both checkpoints with the same image size, split and batch size, saving plots and a JSON summary of precision, recall, mAP, per-class scores and inference latency. The validation split was used for model selection. Both checkpoints have now been re-evaluated on version 4. See the [validation results and plots](research/validation-v4-640.md). The [confidence threshold and false-negative analysis](research/threshold-v4-640.md) compares both checkpoints at fixed cutoffs and records the recall/false-positive trade-off. The [object-size analysis](research/object-size-v4-640.md) breaks down those misses by annotated bounding-box area. The [resolution experiment](research/resolution-v4.md) compares 640, 960 and 1280px inference at matched false-positive workloads. The [multi-scale fusion experiment](research/fusion-v4.md) tests whether adding selected high-resolution predictions recovers small objects.
+
+The [frozen held-out protocol](research/test-protocol-v4.md) was run once on the 189-image test split. The [recovered test summary](research/heldout-v4-summary.md) reports all six fixed configurations: threshold tuning improved recall for both checkpoints, while gated fusion did not improve overall recall on test. The complete raw report has not yet been recovered from the Colab runtime; no test thresholds or deployed defaults were changed.
 
 The original `game.py` and `screen.py` are earlier Pygame experiments and are kept for reference. They have not been validated with the current inference code. The avoidance logic is a 2D screen-space heuristic, not a tested flight controller; detection accuracy alone does not demonstrate collision avoidance or cloud deployment.
 
@@ -49,4 +51,4 @@ The original `game.py` and `screen.py` are earlier Pygame experiments and are ke
 python -m unittest -v
 ```
 
-These check the frame-handling and metrics helpers without requiring a GPU or a camera. End-to-end inference still needs to be tested with the saved checkpoints.
+These check the frame-handling and metrics helpers without requiring a GPU or a camera. Detector inference was evaluated with the saved checkpoints; end-to-end flight avoidance has not been validated.
